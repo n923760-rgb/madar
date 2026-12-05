@@ -26,6 +26,14 @@ class Account(Base):
     active: Mapped[bool] = mapped_column(Boolean)
 
 
+class ExternalIdentity(Base):
+    __tablename__ = 'external_identities'
+    issuer: Mapped[str] = mapped_column(String(512), primary_key=True)
+    subject: Mapped[str] = mapped_column(String(255), primary_key=True)
+    account_id: Mapped[str] = mapped_column(ForeignKey('accounts.id'))
+    active: Mapped[bool] = mapped_column(Boolean)
+
+
 class Capture(Base):
     __tablename__ = 'captures'
     id: Mapped[str] = mapped_column(String(36), primary_key=True)

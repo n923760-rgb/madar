@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session, sessionmaker
-from .auth import principal
+from .auth import principal, IdentityBoundary, IntrospectionClient
 from .contracts import Ingest, Clarify, Confirm, Reverse
 from .models import Account, Capture, Record
 from . import service as s
@@ -47,7 +47,7 @@ class BodyLimit:
         return await self.app(scope, replay, send)
 
 
-def create_app(engine):
+def create_app(engine, *, identity: IntrospectionClient | None = None):
     factory = sessionmaker(engine, expire_on_commit=False)
     app = FastAPI(
         title='MADAR backend review candidate',
@@ -56,6 +56,8 @@ def create_app(engine):
         redoc_url=None,
         openapi_url=None,
     )
+    app.state.identity_boundary = IdentityBoundary(factory, identity) if identity else None
+    identity_status = 'candidate_unqualified' if identity is not None else 'not_configured'
     app.add_middleware(BodyLimit)
 
     def session():
@@ -79,7 +81,7 @@ def create_app(engine):
 
     @app.get('/health/live')
     def live():
-        return {'status': 'alive', 'identity': 'not_configured', 'delivery': 'not_implemented'}
+        return {'status': 'alive', 'identity': identity_status, 'delivery': 'not_implemented'}
 
     @app.get('/health/ready')
     def ready(db: DB):
@@ -88,7 +90,7 @@ def create_app(engine):
         except SQLAlchemyError:
             return JSONResponse({'status': 'unready', 'storage': 'unavailable'}, status_code=503)
         return JSONResponse(
-            {'status': 'unready', 'storage': 'reachable', 'identity': 'not_configured'},
+            {'status': 'unready', 'storage': 'reachable', 'identity': identity_status},
             status_code=503,
         )
 

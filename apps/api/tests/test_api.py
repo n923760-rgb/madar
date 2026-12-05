@@ -315,9 +315,8 @@ def test_postgres_schema_matches_frozen_migration():
     def normalize(value):
         return '\n'.join(line.rstrip() for line in value.strip().splitlines())
 
-    sql = normalize(
-        Path(__file__).resolve().parents[1].joinpath('migrations/0001_initial.sql').read_text()
-    )
+    migrations = Path(__file__).resolve().parents[1] / 'migrations'
+    sql = normalize('\n'.join(path.read_text() for path in sorted(migrations.glob('*.sql'))))
     for t in Base.metadata.sorted_tables:
         assert normalize(str(CreateTable(t).compile(dialect=d))) + ';' in sql
         for i in t.indexes:

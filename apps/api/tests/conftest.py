@@ -46,4 +46,6 @@ def apply_migration(engine, migration=INITIAL_MIGRATION):
 @pytest.fixture
 def migrated_postgres(postgres_schema):
     apply_migration(postgres_schema)
+    migration = Path(__file__).resolve().parents[1] / 'migrations' / '0002_external_identities.sql'
+    apply_migration(postgres_schema, migration.read_text())
     return postgres_schema
