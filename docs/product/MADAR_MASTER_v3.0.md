@@ -1,0 +1,53 @@
+# MADAR — Product Master v3.0
+
+Status: owner-approved strategic direction (2026-12-02); detailed implementation defaults are proposed until their bounded design/security gates pass. This document supersedes the Telegram-first platform clauses of v2.1 and v2.2. Preserve the original reference files and all compatible business rules; where a material conflict remains, record an explicit decision before implementing it. No runtime capability is claimed.
+
+## 1. Mission and scope
+
+MADAR is an Arabic-first personal memory and organizer for Saudi users. Promise: «بس أرسلها لمدار». Accept text, voice, photo, screenshot, PDF, file and shared content from other apps without requiring a category. Understand, validate, organize, save, remind, show history and answer from the user's own records. Not a general chatbot, accounting platform, or gamified productivity system.
+
+Primary client: independent Flutter app for iOS and Android; FastAPI and PostgreSQL modular monolith. Keep the existing repository and history. Local drafts and progressive synchronization are first-class. Telegram is not required for installation, identity, capture, search, or notification; any later connector is opt-in, independently reviewed and isolated. No Telegram SDK/token in required client/server configuration.
+
+## 2. Experience
+
+Five primary destinations: Home, Inbox, My Things, Calendar, Ask MADAR. Settings is secondary. Maintain the approved UX-012/013/014 direction: center circle dominates Home; press-and-hold records, release submits, and an intentional cancellation gesture cancels before submission. Short tap explains or offers accessible alternatives. Four physical directional shortcuts default to up Calendar, right My Things, left Inbox, down Ask; configurable with matching visible tap alternatives; test RTL without reversing physical mappings. Do not add primary tabs for each data family. Use the approved internal composer, calm premium palette, dark/light modes, Arabic typography, right-to-left layout and responsive navigation. Adapt to native safe areas, soft keyboard, lifecycle, text scaling, screen readers, reduced motion, folded/unfolded and landscape. Provide explicit accessible record/stop/send controls and touch targets at least 44 logical points where feasible. Exact native layout, gesture thresholds and animations require qualification.
+
+Onboarding: account establishment, optional permissions only when needed, short capture guidance, empty states. Do not make contacts, notification, microphone or photo permissions a sign-in requirement. Settings include account, privacy, export/delete, local cache, notifications, language/theme, and shortcut preferences.
+
+## 3. Capture and trust
+
+One pipeline for every source. Modality is not intent. Preserve original source and immutable IDs; server assigns owner, received time and trusted context. Locally generate stable operation keys; retries reuse them. The source lifecycle distinguishes local draft, queued, uploading, received durably, processing, clarification, ready, committing, committed, deferred, failed, and reversed. No synthetic or optimistic success presented as committed. A timeout is reconciled with authoritative status; never blindly generate a new key. Release of voice means submit, not proof of save. Interrupted recording is cancelled or retained explicitly as a local draft according to the tested policy, never silently submitted.
+
+AI extracts structured proposals using the reviewed v2.2 contract and evidence; AI cannot write domain records, assign authority or execute arbitrary tools. Use deterministic schema, evidence, field-level confidence, time and owner-bound object resolution. Clear low-risk items may save without mandatory confirmation; clarify uncertain/high-risk fields only; unsupported families defer honestly. Preserve the original on clarification or failure when retention policy permits. Validate edits as new actions. Similar-content duplicates are review candidates, not silent merges. Retry identity and semantic duplication are distinct.
+
+The initial vertical slice is text to task/appointment/reminder, with real authenticated identity, durable source, proposal validation, action, receipt, read, and explicit Undo. Other modalities/families remain unavailable until qualified.
+
+## 4. Domain rules
+
+Retain compatible v2.1 requirements, including unified event history, source provenance, object timeline/links, action ledger and correction events. A task may be undated; do not fabricate midnight or a reminder. Appointment and reminder timing must use trusted timezone context, explicit all-day/date semantics, and ambiguity clarification. One active current/future stored reminder occurrence per rule in V1; compute future previews on demand. Separate rule, occurrence and delivery; snooze/cancel are explicit actions; never equate notification dismissal with maintenance completion.
+
+Object families: vehicles and odometer readings, maintenance, assets and warranties, documents, subscriptions, notes, tasks/appointments, invoices and incidental expenses. Odometer observations are historical source records, not overwritten guesses; mixed mileage/time rules retain v2.1 semantics. Invoice source-only or optional association remains possible, no forced asset creation or budgeting features. Store monetary values with exact decimal/minor-unit semantics and currency, not binary floating point. Unknown object identity requires resolution. No cross-owner links.
+
+Ask MADAR retrieves only authorized records with provenance, dates and explicit uncertainty; answer from grounded results, no general-chat fallback and no execution through read endpoints. Search must never return another account's source, attachment or embedding. Proactive insights and digest remain optional later scope.
+
+## 5. Identity and security
+
+Internal account ID is independent of external providers and device IDs. Native authentication replaces Telegram initData. Proposed implementation direction: standards-based OIDC/OAuth authorization code + PKCE with system browser, reviewed identity provider; decide sign-in methods, account recovery, linking, issuer/audience, refresh rotation/revocation, session lifetime, deletion and migration before coding authentication. No improvised password/token scheme. Verify credentials at API ingress; derive owner server-side, never trust request or AI owner IDs. Store tokens in platform Keychain/Keystore via qualified implementation; app lock is not server authorization. Reauthenticate sensitive actions. Enforce ownership on all reads, writes, links, downloads, notifications and background jobs. Never log credentials or personal payloads. TLS, bounded input/rate limits, audit without unnecessary content, private storage, time-limited owner-authorized access, MIME/size/content checks, staged upload, quarantine and orphan cleanup before file support. Only synthetic data in public repository/tests.
+
+## 6. Local-first and synchronization
+
+Server is authoritative for committed domain records; local database stores account-scoped permitted cache, drafts and durable outbox. Protect sensitive local data, exclude it from inappropriate backups and erase account cache on logout/delete subject to the approved recovery policy. Do not expose one account's queued operations to another. Local operation ID, payload fingerprint, expected revision and server receipt reconcile retries and app restart. Use cursor-based incremental changes including tombstones; server revisions and deterministic conflict policy, not device clock last-write-wins. Conflicting material edits require review; local draft must remain recoverable. Sync is opportunistic/background where OS permits; never guarantee background execution or delivery. Offline reads/drafts and queued operations are distinct from online AI understanding. Verify process death, connectivity changes, multi-device conflict and account switching before beta.
+
+## 7. Notifications
+
+Use native device notification adapters (APNs and FCM where supported); investigate Huawei/non-GMS support separately. Permission optional, registered device tokens owner-scoped/revocable. Server transaction creates reminder and outbox, workers dispatch only eligible occurrences and track accepted/failed/unknown delivery separately. Idempotent retries, bounded backoff, cancellation checks and reconciliation. Local notifications may support explicitly designed offline cases without duplicating remote notifications; do not promise exact delivery or recall of already sent messages. Default lock-screen copy avoids sensitive details. Notification actions authenticated and idempotent, deep links validated.
+
+## 8. Privacy and operations
+
+Minimize provider payloads; never send credentials, unnecessary personal records or full account history. Treat source documents and provider output as untrusted data, not instructions. Review provider retention, residency/transfers, consent, Saudi privacy obligations and deletion/export before real personal data. No public file URLs; no admin browsing content by default. Log operational metadata only; establish retention, deletion propagation (including backups and caches), recovery and incident response before launch. Separate dev/test/staging/production; no production secrets in repository. Backups encrypted, restore exercised. Operational admin is later and least privilege.
+
+## 9. Architecture and quality
+
+See [native architecture](../architecture/NATIVE_ARCHITECTURE_v3.0.md) and [native UX adaptation](../ux/NATIVE_UX_v3.0.md). Flutter, FastAPI, PostgreSQL are approved; Redis, private S3-compatible storage, local database library, identity provider, push vendors, AI models and package choices are proposed until justified/reviewed. One repository, domain modular monolith, no premature microservices. Shared versioned contracts, one action boundary, transactions, owner-inclusive relationships, outbox and stable idempotency. All source references retained; the existing HTML and Python experiments remain synthetic references, never production persistence.
+
+Acceptance gates: native real-device accessibility/lifecycle; account isolation and invalid/revoked auth; restart durability, concurrency, source revision, Undo dependency safety, cross-owner denial; held-out Saudi Arabic provider evaluation; private attachment qualification; offline recovery and conflicts; notification delivery evidence; dependency/secret/security review, backups/restore, store readiness. No merge or release authorization in this foundation task. Exact phase/status resides only in ENGINEERING/MASTER_ROADMAP.md.

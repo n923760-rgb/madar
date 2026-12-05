@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "engine": "Chromium via Playwright",
+  "checks": [
+    "four visible shortcut destinations",
+    "four physical swipe directions",
+    "hold-release submits one synthetic capture",
+    "upward recording cancellation",
+    "pointer cancellation does not submit",
+    "customized swipe destination",
+    "offline queue and explicit retry",
+    "simulated save and targeted undo",
+    "source-linked retrieval and unknown-answer guard",
+    "120 viewport/theme/text-size cases without page horizontal overflow",
+    "no browser JavaScript errors"
+  ],
+  "limitations": "Synthetic browser simulation only; no actual Flutter, backend, OS accessibility, native audio or persistence."
+}

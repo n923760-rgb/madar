@@ -1,25 +1,17 @@
 # MADAR — مدار
 
-> بس أرسلها لمدار.
+«بس أرسلها لمدار.»
 
-Arabic-first personal organizer for Telegram Bot + Mini App. Current phase: **UX/UI design only**.
+MADAR is an Arabic-first personal intelligence app for iOS and Android. Its
+native foundation uses Flutter, FastAPI and PostgreSQL. The app keeps the central
+MADAR circle, four physical shortcuts and an explicit capture alternative.
 
-## Start here
+- [Product Master v3.0](docs/product/MADAR_MASTER_v3.0.md)
+- [Native architecture](docs/architecture/NATIVE_ARCHITECTURE_v3.0.md) and [native UX](docs/ux/NATIVE_UX_v3.0.md)
+- [Flutter foundation](apps/mobile/README.md) and [API foundation](apps/api/README.md)
+- [Native UX browser simulation](docs/ux/native-preview-v3/README.md)
+- [Master Roadmap](ENGINEERING/MASTER_ROADMAP.md) and [documentation index](docs/README.md)
 
-| Purpose | Reference |
-|---|---|
-| Project state and next task | [Master Roadmap](ENGINEERING/MASTER_ROADMAP.md) |
-| All documents | [Documentation Index](docs/README.md) |
-| Approved product requirements | [Product Master v2.1](docs/product/madar-complete-master-prompt-v2.1.md) |
-| UX reference | [UX Architecture v1](docs/ux/MADAR-UX-Architecture-v1.md) |
-| Decisions and unresolved conflicts | [Decision Log](docs/ux/DECISION_LOG.md) |
-| First ten screens | [Design Brief](docs/ux/DESIGN_BRIEF-v0.1.md) |
-| Work instructions | [AGENTS.md](AGENTS.md) |
-
-Capture → Understand → Validate → Organize → Save → Remind → History → Ask.
-
-Production development begins after design approval. Clear low-risk captures may save after deterministic validation and offer Undo; uncertain/high-risk details receive targeted clarification.
-
-General governance reference: https://github.com/n923760-rgb/engineering-governance . Version adoption is pending and is not implied by this documentation organization.
-
-Only synthetic examples belong in this public repository. Never publish credentials or real personal captures.
+The mobile client currently uses synthetic fixtures. The API can persist source
+and confirmed actions in a development database. API identity is fail-closed,
+and the mobile client has no live service connection. Use synthetic data only.
