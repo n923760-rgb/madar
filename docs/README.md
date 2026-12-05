@@ -1,5 +1,14 @@
 # MADAR Documentation Index
 
+## Independent native application
+
+- [Product Master v3.0](product/MADAR_MASTER_v3.0.md)
+- [Native architecture v3.0](architecture/NATIVE_ARCHITECTURE_v3.0.md)
+- [Native UX v3.0](ux/NATIVE_UX_v3.0.md) and [browser prototype](ux/native-preview-v3/README.md)
+
+The owner-approved native direction supersedes the required Telegram platform
+clauses. The original product and UX source files retain their original bytes.
+
 | Area | Reference | Purpose |
 |---|---|---|
 | Product | [Product v2.1](product/madar-complete-master-prompt-v2.1.md) | Approved requirements; preserve original bytes |

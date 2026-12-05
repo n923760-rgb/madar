@@ -1,17 +1,17 @@
 # MADAR Project Instructions
 
 Repository: https://github.com/n923760-rgb/madar
-Current phase: Product UX/UI design only.
+Current phase: independent native foundation. The current gate is recorded in the Master Roadmap.
 
 ## Authority and product scope
 
-Owner instructions and approved product decisions govern the project. Read `docs/product/madar-complete-master-prompt-v2.1.md` and `docs/ux/MADAR-UX-Architecture-v1.md` before changing product behavior. Importing these files does not approve later proposals.
+Owner instructions and approved product decisions govern the project. Read `docs/product/MADAR_MASTER_v3.0.md`, `docs/architecture/NATIVE_ARCHITECTURE_v3.0.md` and `docs/ux/NATIVE_UX_v3.0.md` before changing product behavior. The approved native direction supersedes required Telegram integration. Keep the original v2.1 and UX v1 references byte-for-byte and carry forward compatible product invariants.
 
-Read `docs/ux/DECISION_LOG.md` for conflicts and proposed changes. In a conflict, use the explicit v2.1 product invariant until the owner approves a superseding decision. Preserve the original reference files; put proposed amendments in a separate document.
+Read `docs/ux/DECISION_LOG.md` for conflicts and proposed changes. Apply explicit owner decisions and compatible v2.1 product invariants. Preserve the original reference files; put proposed amendments in a separate document.
 
 For natural request/attachment understanding, also read `docs/product/capture-v2.2/MASTER-ADDENDUM.md` and its linked model prompt, proposal contract and synthetic evaluation set. The owner requested broad personal capture coverage on 2026-10-31; detailed v2.2 contracts are implementation candidates, not evidence of a working model, storage or delivery. Preserve v2.1 invariants and accepted UX-012/014 amendments. Run `node docs/product/capture-v2.2/check.cjs` when changing those contracts/fixtures; report fixture checks separately from actual provider evaluation.
 
-Production backend, frontend, and database work is blocked until design approval. Design prototypes must be identified as prototypes and must not claim live AI, real persistence, or reminder delivery.
+Implement native mobile and API work in eligible phases on isolated branches. Clearly identify synthetic prototypes, local runtime checks, provider integration and device evidence. Keep API identity fail-closed until a reviewed integration is qualified.
 
 ## Work discipline
 
@@ -29,7 +29,7 @@ General reference: https://github.com/n923760-rgb/engineering-governance
 
 Central governance adoption is **PENDING**. No governance lock or qualified adoption is claimed by this documentation packet. Its development version must not silently replace the project's instructions. A later adoption requires an explicitly selected source/version and a read-only baseline followed by authorized project changes.
 
-Use LIGHT for reversible documentation/design work; assess sensitive-data, authentication, and production work separately when engineering is authorized.
+Use LIGHT for reversible documentation/design and STANDARD for ordinary isolated implementation. Apply HIGH to identity, authorization, personal data, AI action execution, synchronization, storage changes and releases. Use synthetic data and require the applicable reviews, isolation, migration/rollback and recovery checks.
 
 ## Documentation ownership
 
